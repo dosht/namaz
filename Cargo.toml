@@ -1,0 +1,25 @@
+[package]
+name = "namaz"
+version = "0.1.0"
+edition = "2021"
+description = "A keyboard-driven TUI for Islamic prayer times, lazygit-style"
+
+[[bin]]
+name = "namaz"
+path = "src/main.rs"
+
+[dependencies]
+ratatui = "0.29"
+crossterm = "0.28"
+chrono = "0.4"
+chrono-tz = "0.10"
+ureq = { version = "2", features = ["json"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+fuzzy-matcher = "0.3"
+dirs = "5"
+
+[profile.release]
+opt-level = 3
+lto = true
+strip = true
