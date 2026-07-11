@@ -43,6 +43,39 @@ cargo run --release
 
 The binary is `target/release/namaz`.
 
+## Install
+
+To call `namaz` from any terminal, install it onto your `PATH`:
+
+```sh
+cargo install --path .
+```
+
+This builds a release binary into `~/.cargo/bin/namaz`.
+
+### Launching from a desktop app launcher
+
+GUI launchers (walker/rofi/wofi on Wayland, etc.) start apps from a session
+environment that does **not** source your shell rc, so `~/.cargo/bin` is
+usually absent from their `PATH` and the entry silently fails. Symlink the
+binary onto a directory that is already on the session `PATH` — commonly
+`~/.local/bin`:
+
+```sh
+ln -sfn ~/.cargo/bin/namaz ~/.local/bin/namaz
+```
+
+Then add a `.desktop` entry that opens it in a terminal:
+
+```ini
+[Desktop Entry]
+Name=Namaz
+Comment=Prayer times TUI
+Exec=xdg-terminal-exec -e namaz
+Terminal=false
+Type=Application
+```
+
 ## Keybindings (lazygit / vim style)
 
 | Key            | Action                                   |
